@@ -22,6 +22,20 @@ export async function POST(request: NextRequest) {
 
 		const prompt = `Research ${companyInput}. You are a B2B SaaS sales expert analyzing prospects for DealOps, a deal pricing platform that helps Finance and RevOps teams manage complex pricing models (usage-based, hybrid, outcome-based pricing).
 
+IMPORTANT: Also try to find key decision makers and their contact information. Look for:
+- CFO, VP of Finance, Head of Finance
+- VP of Revenue Operations, Head of RevOps, Revenue Operations Manager
+- Chief Revenue Officer (CRO), VP of Sales
+- Pricing Manager, Pricing Analyst
+- Any other relevant contacts who would be involved in pricing decisions
+
+For each contact, try to find:
+1. Email addresses (if available)
+2. LinkedIn profile URLs (if available)
+3. If neither email nor LinkedIn is found, note "Not found" for both
+
+Prioritize finding at least one contact method (email or LinkedIn) for each person.
+
 Provide a detailed analysis in this exact JSON format:
 {
   "company_intelligence": {
@@ -36,6 +50,15 @@ Provide a detailed analysis in this exact JSON format:
     "pain_points": ["pain point 1", "pain point 2", "pain point 3"],
     "dealops_fit": "why DealOps would help them specifically"
   },
+  "contacts": [
+    {
+      "name": "Full Name",
+      "title": "Job Title",
+      "email": "email@company.com or 'Not found'",
+      "linkedin": "https://linkedin.com/in/username or 'Not found'",
+      "relevance": "Why this person is relevant for DealOps outreach"
+    }
+  ],
   "emails": [
     {
       "type": "Problem-Focused",
@@ -55,7 +78,8 @@ Provide a detailed analysis in this exact JSON format:
   ],
   "recommendation": {
     "best_email": "1, 2, or 3",
-    "reasoning": "why this approach will work best for this prospect"
+    "reasoning": "why this approach will work best for this prospect",
+    "recommended_contacts": ["List of contact names to prioritize for outreach"]
   }
 }
 
@@ -104,6 +128,7 @@ Make emails personalized, specific to their company, and compelling. Keep each e
 			analysisResult = JSON.parse(jsonString);
 		} catch (parseError) {
 			console.error("Failed to parse JSON response:", content);
+			console.error("Parse error:", parseError);
 			throw new Error("Failed to parse AI response");
 		}
 
